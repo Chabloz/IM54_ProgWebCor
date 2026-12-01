@@ -46,6 +46,7 @@ body {
 
 button { font: inherit; cursor: pointer; }
 button:disabled { opacity: .5; cursor: not-allowed; }
+button.selected { background-color: var(--selected); }
 
 :focus-visible {
   outline: 0.1875rem solid var(--accent);

@@ -7,7 +7,7 @@
     <title>Fetch et JSON</title>
     <link rel="icon" href="/src/assets/favicon.ico" sizes="any">
     <link rel="stylesheet" href="/src/fetch.css">
-    <script src="/src/main.js" type="module"></script>
+    <script src="/src/mainWithAsyncAwait.js" type="module"></script>
   </head>
   <body>
     <header class="site-header">
@@ -31,10 +31,10 @@
       <article class="movie">
         <header class="movie-header">
           <div class="movie-title">
-            <p class="episode">Épisode <span class="movie-episode"></span></p>
+            <p class="episode">Episode <span class="movie-episode"></span></p>
             <h2 class="movie-name"></h2>
           </div>
-          <button type="button" class="btn-planets">Planètes</button>
+          <button type="button" class="btn-planets">Planets</button>
         </header>
         <ul class="planets"></ul>
       </article>
@@ -45,11 +45,11 @@
         <h3 class="planet-name"></h3>
         <dl class="planet-details">
           <div>
-            <dt>Climat</dt>
+            <dt>Climate</dt>
             <dd class="planet-climate"></dd>
           </div>
           <div>
-            <dt>Diamètre</dt>
+            <dt>Diameter</dt>
             <dd><span class="planet-diameter"></span> km</dd>
           </div>
         </dl>
