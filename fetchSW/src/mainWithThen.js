@@ -1,7 +1,5 @@
 import { getNode, getNodes, cloneTemplate, on, delegateOn } from './utils/dom.js';
-import { loadJson, loadJsonUrls } from './utils/fetch.js';
 import { switchTheme, loadDefaultTheme } from './utils/theme.js';
-
 const planetsUrl = {};
 
 function hideLoader() {
@@ -55,11 +53,15 @@ function togglePlanets(movieDom) {
   planetsDom.hidden = !planetsDom.hidden;
 }
 
-const movies = await loadJson('https://swapi.dev/api/films/');
-hideLoader();
-makeDomMovies(movies.results);
+fetch('https://swapi.dev/api/films/')
+  .then(response => response.json())
+  .then(data =>  {
+    hideLoader();
+    const movies = data.results;
+    makeDomMovies(movies);
+  })
 
-delegateOn('#movies', '.btn-planets', 'click', async (btn) => {
+delegateOn('#movies', '.btn-planets', 'click', (btn) => {
   btn.classList.toggle('selected');
   const movieDom = btn.closest('.movie');
   // If planets already exist, toggle them.
@@ -70,10 +72,19 @@ delegateOn('#movies', '.btn-planets', 'click', async (btn) => {
   const episodeId = movieDom.dataset.movieId;
   const urls = planetsUrl[episodeId];
   showLoader();
-  const planets = await loadJsonUrls(urls);
-  hideLoader();
-  makeDomPlanets(planets, movieDom);
-})
+  const planets = [];
+  for (const url of urls) {
+    fetch(url)
+      .then(response => response.json())
+      .then(planet => {
+        planets.push(planet);
+        if (planets.length == urls.length) {
+          hideLoader();
+          makeDomPlanets(planets, movieDom);
+        }
+      })
+  }
+});
 
 on('#theme-toggle', 'click', switchTheme);
 loadDefaultTheme();
